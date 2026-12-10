@@ -1,0 +1,813 @@
+{
+  "components": {
+    "schemas": {
+      "ApplicationDuplicate": {
+        "properties": {
+          "message": {
+            "default": "已收到您的申请，招商顾问会尽快联系",
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": "duplicate",
+            "default": "duplicate",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "ApplicationDuplicate",
+        "type": "object"
+      },
+      "ApplicationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment_tokens": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Attachment Tokens",
+            "type": "array"
+          },
+          "captcha_answer": {
+            "minLength": 1,
+            "title": "Captcha Answer",
+            "type": "string"
+          },
+          "captcha_ticket": {
+            "minLength": 8,
+            "title": "Captcha Ticket",
+            "type": "string"
+          },
+          "company_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Company Name",
+            "type": "string"
+          },
+          "contact_name": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "dedupe_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "client idempotency key; default = sha256(phone|company_name)",
+            "title": "Dedupe Key"
+          },
+          "industry_direction": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Industry Direction",
+            "type": "string"
+          },
+          "intention_types": {
+            "description": "at least one",
+            "items": {
+              "enum": [
+                "space_rental",
+                "resource_match",
+                "investment",
+                "service_procurement"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Intention Types",
+            "type": "array"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "phone": {
+            "examples": [
+              "+8613800000001"
+            ],
+            "maxLength": 20,
+            "minLength": 8,
+            "title": "Phone",
+            "type": "string"
+          },
+          "position_title": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Position Title",
+            "type": "string"
+          },
+          "privacy_version": {
+            "description": "privacy consent version the visitor agreed to",
+            "examples": [
+              "v1.1"
+            ],
+            "title": "Privacy Version",
+            "type": "string"
+          },
+          "sms_code": {
+            "pattern": "^[0-9]{6}$",
+            "title": "Sms Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_name",
+          "industry_direction",
+          "contact_name",
+          "position_title",
+          "phone",
+          "sms_code",
+          "intention_types",
+          "privacy_version",
+          "captcha_ticket",
+          "captcha_answer"
+        ],
+        "title": "ApplicationRequest",
+        "type": "object"
+      },
+      "ApplicationSubmitted": {
+        "properties": {
+          "application_no": {
+            "examples": [
+              "MBM-20261210-000001"
+            ],
+            "title": "Application No",
+            "type": "string"
+          },
+          "status": {
+            "const": "submitted",
+            "default": "submitted",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_no"
+        ],
+        "title": "ApplicationSubmitted",
+        "type": "object"
+      },
+      "AttachmentResponse": {
+        "properties": {
+          "attachment_id": {
+            "title": "Attachment Id",
+            "type": "string"
+          },
+          "attachment_token": {
+            "title": "Attachment Token",
+            "type": "string"
+          },
+          "content_type": {
+            "const": "application/pdf",
+            "default": "application/pdf",
+            "title": "Content Type",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attachment_token",
+          "attachment_id",
+          "size_bytes",
+          "expires_at"
+        ],
+        "title": "AttachmentResponse",
+        "type": "object"
+      },
+      "Body_upload_attachment_api_site_membership_attachments_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_attachment_api_site_membership_attachments_post",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/FieldError"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FieldError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "FieldError",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "app_version": {
+            "title": "App Version",
+            "type": "string"
+          },
+          "db_schema": {
+            "title": "Db Schema",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "db_schema",
+          "app_version"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "RateLimited": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/FieldError"
+          },
+          "retry_after": {
+            "title": "Retry After",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "error",
+          "retry_after"
+        ],
+        "title": "RateLimited",
+        "type": "object"
+      },
+      "SmsCodeRequest": {
+        "properties": {
+          "phone": {
+            "description": "E.164 phone, e.g. +86138xxxxxxxx",
+            "examples": [
+              "+8613800000001"
+            ],
+            "maxLength": 20,
+            "minLength": 8,
+            "title": "Phone",
+            "type": "string"
+          },
+          "scene": {
+            "const": "membership_apply",
+            "default": "membership_apply",
+            "title": "Scene",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "SmsCodeRequest",
+        "type": "object"
+      },
+      "SmsCodeResponse": {
+        "properties": {
+          "cooldown_seconds": {
+            "description": "seconds until the next send is allowed",
+            "examples": [
+              60
+            ],
+            "title": "Cooldown Seconds",
+            "type": "integer"
+          },
+          "expires_in": {
+            "description": "verification code ttl in seconds",
+            "examples": [
+              300
+            ],
+            "title": "Expires In",
+            "type": "integer"
+          },
+          "status": {
+            "const": "sent",
+            "default": "sent",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expires_in",
+          "cooldown_seconds"
+        ],
+        "title": "SmsCodeResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "S4-SITE-029 入会申请提交接口：短信验证、附件预上传与重复拦截",
+    "title": "Site membership application API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/membership/attachments/cleanup": {
+      "post": {
+        "operationId": "cleanup_attachments_admin_membership_attachments_cleanup_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Admin-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cleanup Attachments",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/membership/events": {
+      "get": {
+        "operationId": "list_events_admin_membership_events_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Admin-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Events",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/site/membership/applications": {
+      "post": {
+        "description": "提交入会申请。同一 dedupe_key（或同一手机号）30 天内已有申请时返回 200 + status=duplicate。",
+        "operationId": "submit_application_api_site_membership_applications_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Site-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationDuplicate"
+                }
+              }
+            },
+            "description": "30 天内重复申请：只返回统一提示"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationSubmitted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Submit Application",
+        "tags": [
+          "site-membership"
+        ]
+      }
+    },
+    "/api/site/membership/attachments": {
+      "post": {
+        "description": "附件预上传：PDF（扩展名 + 魔术字节 %PDF- + EOF 标记），≤10MB，存私有桶，返回 24h 有效的 attachment_token。",
+        "operationId": "upload_attachment_api_site_membership_attachments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Site-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_attachment_api_site_membership_attachments_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Attachment",
+        "tags": [
+          "site-membership"
+        ]
+      }
+    },
+    "/api/site/membership/sms-code": {
+      "post": {
+        "description": "发送 6 位验证码：5 分钟有效；同一手机号 60 秒 1 次、每天 5 次，超出返回 429。",
+        "operationId": "send_sms_code_api_site_membership_sms_code_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Site-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmsCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsCodeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimited"
+                }
+              }
+            },
+            "description": "60s resend guard / 5 per day cap"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        },
+        "summary": "Send Sms Code",
+        "tags": [
+          "site-membership"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Healthz",
+        "tags": [
+          "ops"
+        ]
+      }
+    }
+  }
+}
